@@ -1,0 +1,45 @@
+name: Domain checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  software-engineering:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: software-engineering
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.14"
+      - run: python test_build_index.py
+      - run: python build_index.py
+      - run: git diff --exit-code -- INDEX.md llms.txt
+      - run: python test_kb.py
+      - run: python webapp/test_server.py
+      - run: docker build -t kb-check -f .github/check.Dockerfile .
+      - run: >-
+          docker run --rm --network none --read-only --tmpfs /tmp:exec --cap-drop ALL
+          --security-opt no-new-privileges --memory 4g --pids-limit 1024 -v "$PWD:/repo:ro"
+          kb-check sh -c "python test_check_code.py && python check_code.py"
+  cybersecurity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: cybersecurity
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: for f in scripts/*.sh; do bash -n "$f" || exit 1; done
+      - run: scripts/check-kb.sh
+      - run: python3 test_kb.py
+      - run: python3 webapp/test_server.py
+      - run: scripts/test-audit-patterns.sh
+      - run: scripts/sync-template-pins.sh --check || echo "::warning::Template action pins differ"
+      - run: scripts/audit.sh .

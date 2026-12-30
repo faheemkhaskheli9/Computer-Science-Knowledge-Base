@@ -1,0 +1,9 @@
+# Computer Science Knowledge Base
+
+> Domain catalog; consult the full source and domain guidance before relying on facts.
+
+- [software-engineering](software-engineering/README.md): imported from Software-Engineering-KnowledgeBase (265 tracked files).
+- [cybersecurity](cybersecurity/README.md): imported from Cyber-Security-Knowledge-Base (148 tracked files).
+- [algorithms](algorithms/README.md): planned; Planned domain.
+- [computer-architecture](computer-architecture/README.md): planned; Planned domain.
+- [theory-of-computation](theory-of-computation/README.md): planned; Planned domain.
