@@ -2,6 +2,12 @@
 
 A consolidated knowledge base for humans and AI agents.
 
+## Computer science and software engineering resources
+
+The current collection covers software architecture, system design, distributed systems, databases, APIs, software testing, DevOps-related engineering practices, application security, network security, cloud security and secure software development. Algorithms, computer architecture and theory of computation are planned domains, not completed resources.
+
+Related: [AI and machine learning knowledge base](https://github.com/faheemkhaskheli9/AI-Knowledge-Base) and [Engineering Knowledge Base](https://github.com/faheemkhaskheli9/Engineering-Knowledge-Base).
+
 ## Domains
 
 - [software-engineering](software-engineering/README.md): imported from Software-Engineering-KnowledgeBase (265 tracked files).
